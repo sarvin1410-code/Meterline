@@ -1,36 +1,94 @@
-This is a [Next.js](https://nextjs.org) project bootstrapped with [`create-next-app`](https://nextjs.org/docs/app/api-reference/cli/create-next-app).
+# Meterline – LLM Cost Optimizer
+
+Meterline is a web application designed to help developers and businesses estimate their monthly Large Language Model (LLM) workload costs and compare model pricing options.
+
+## Live Demo
+
+https://meterlinellm.vercel.app
+
+## Project Repository
+
+https://github.com/sarvin1410-code/Meterline
+
+## Technology Stack
+
+- Next.js
+- React
+- TypeScript
+- Tailwind CSS
+- GitHub
+- Vercel
+
+## Features
+
+- AI provider and model selection.
+- Monthly workload input.
+- Estimated monthly cost calculation.
+- AI model cost comparison.
+- Cost-saving recommendations.
+- Browser-based workload persistence.
+
+## Screenshots
+
+Screenshots will be added here.
+
+## Demo Video
+
+Demo video link will be added here.
 
 ## Getting Started
 
-First, run the development server:
+### Prerequisites
+
+- Node.js
+- npm
+- Visual Studio Code (recommended)
+
+### Installation
+
+Clone the repository:
+
+```bash
+git clone https://github.com/sarvin1410-code/Meterline.git
+```
+
+Navigate to the project:
+
+```bash
+cd Meterline
+```
+
+Install dependencies:
+
+```bash
+npm install
+```
+
+Start the development server:
 
 ```bash
 npm run dev
-# or
-yarn dev
-# or
-pnpm dev
-# or
-bun dev
 ```
 
-Open [http://localhost:3000](http://localhost:3000) with your browser to see the result.
+Open http://localhost:3000 in your browser.
 
-You can start editing the page by modifying `app/page.tsx`. The page auto-updates as you edit the file.
+## Deployment
 
-This project uses [`next/font`](https://nextjs.org/docs/app/building-your-application/optimizing/fonts) to automatically optimize and load [Geist](https://vercel.com/font), a new font family for Vercel.
+The application is deployed on Vercel.
 
-## Learn More
+Live URL: https://meterlinellm.vercel.app
 
-To learn more about Next.js, take a look at the following resources:
+## Design and Technical Decisions
 
-- [Next.js Documentation](https://nextjs.org/docs) - learn about Next.js features and API.
-- [Learn Next.js](https://nextjs.org/learn) - an interactive Next.js tutorial.
+1. **Next.js:** Selected for its React-based application development and deployment support.
+2. **TypeScript:** Used for type safety and maintainability.
+3. **Local Storage:** Used to preserve workload information across browser reloads.
+4. **Deterministic Cost Calculations:** Cost calculations are performed using application logic rather than AI-generated calculations.
+5. **Vercel:** Selected for convenient GitHub integration and automatic deployment.
 
-You can check out [the Next.js GitHub repository](https://github.com/vercel/next.js) - your feedback and contributions are welcome!
+## Future Improvements
 
-## Deploy on Vercel
-
-The easiest way to deploy your Next.js app is to use the [Vercel Platform](https://vercel.com/new?utm_medium=default-template&filter=next.js&utm_source=create-next-app&utm_campaign=create-next-app-readme) from the creators of Next.js.
-
-Check out our [Next.js deployment documentation](https://nextjs.org/docs/app/building-your-application/deploying) for more details.
+- Add validated plain-English workload intake.
+- Integrate a persistent backend for lead capture.
+- Implement shareable result reports.
+- Expand automated testing and accessibility checks.
