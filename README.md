@@ -28,13 +28,21 @@ https://github.com/sarvin1410-code/Meterline
 - Cost-saving recommendations.
 - Browser-based workload persistence.
 
+
 ## Screenshots
 
-Screenshots will be added here.
+### Homepage
+![Meterline Homepage](<screenshot cr/homepage.png>)
+
+### Model Comparison
+![Model Comparison](<screenshot cr/model comparision.png>)
+
+### Cost Results
+![Cost Results](<screenshot cr/cost result.png>)
 
 ## Demo Video
 
-Demo video link will be added here.
+[Watch or download the demo video](<Demo Vedio/Create Next App - Google Chrome 2026-12-20 23-05-04.mp4>)
 
 ## Getting Started
 
