@@ -3,7 +3,10 @@
 
 import { useEffect, useState } from "react";
 import { models, type AIModel } from "../data/models";
-import { calculateMonthlyCost } from "../lib/cost";
+import {
+  calculateMonthlyCost,
+  calculateOptimizedCost,
+} from "../lib/cost";
 
 type Workload = {
   id: number;
@@ -241,16 +244,75 @@ export default function WorkloadForm() {
 
   function removeWorkload(id: number) {
     setWorkloads((current) =>
-      current.filter((item) => item.id !== id)
+      current.filter((workload) => workload.id !== id)
     );
   }
 
-  function handleSubmit() {
-    console.log("Submitted workloads:", workloads);
-    alert("Your workloads have been saved!");
+  async function handleSubmit() {
+    try {
+      const summary = getDashboardSummary(workloads);
+
+      const response = await fetch("/api/reports", {
+        method: "POST",
+        headers: {
+          "Content-Type": "application/json",
+        },
+        body: JSON.stringify({
+          workloads,
+          summary: {
+            totalCurrentCost: summary.totalCurrentCost,
+            optimizedCost: optimizedSummary,
+            workloadCount: summary.workloadCount,
+            recommendedModel: summary.recommendedModel
+              ? {
+                  name: summary.recommendedModel.model.name,
+                  provider: summary.recommendedModel.model.provider,
+                  totalCost: summary.recommendedModel.totalCost,
+                }
+              : null,
+          },
+        }),
+      });
+
+      const data = await response.json();
+
+      if (!response.ok) {
+        throw new Error(data.error || "Could not save report");
+      }
+
+      alert(
+        `Report saved successfully! Report ID: ${data.reportId}`
+      );
+    } catch (error) {
+      console.error("Report save error:", error);
+
+      alert(
+        error instanceof Error
+          ? error.message
+          : "Something went wrong while saving."
+      );
+    }
   }
 
   const dashboardSummary = getDashboardSummary(workloads);
+  const optimizedSummary = workloads.reduce((total, workload) => {
+  const currentCost = getWorkloadCost(workload);
+
+  if (!currentCost) return total;
+
+  const optimized = calculateOptimizedCost({
+    currentCost: currentCost.totalCost,
+    downgradeSavings: 0,
+    cacheShare: 0,
+    batchShare: 0,
+    cacheSavingsRate: 0,
+    batchSavingsRate: 0,
+    routingSavingsRate: 0,
+    committedCapacityDiscountRate: 0.2,
+  });
+
+  return total + optimized.optimizedCost;
+}, 0);
 
   return (
     <section className="mx-auto max-w-4xl px-6 py-16">
@@ -269,7 +331,7 @@ export default function WorkloadForm() {
       </div>
 
       {/* Dashboard Summary */}
-      <div className="mb-8 grid gap-4 md:grid-cols-3">
+      <div className="mb-8 grid gap-4 md:grid-cols-4">
         <div className="rounded-xl border border-blue-500/30 bg-blue-500/10 p-5">
           <p className="text-sm text-slate-400">
             Total Monthly Cost
@@ -278,7 +340,17 @@ export default function WorkloadForm() {
             ${dashboardSummary.totalCurrentCost.toFixed(4)}
           </h3>
         </div>
-
+<div className="rounded-xl border border-emerald-500/30 bg-emerald-500/10 p-5">
+  <p className="text-sm text-slate-400">
+    Estimated Optimized Cost
+  </p>
+  <h3 className="mt-3 text-2xl font-bold text-emerald-400">
+    ${optimizedSummary.toFixed(4)}
+  </h3>
+  <p className="mt-2 text-xs text-slate-400">
+    Includes assumed 20% Meterline discount.
+  </p>
+</div>
         <div className="rounded-xl border border-violet-500/30 bg-violet-500/10 p-5">
           <p className="text-sm text-slate-400">
             Workloads Added
@@ -592,21 +664,19 @@ export default function WorkloadForm() {
                           )}
                         </div>
 
-                        
-<div className="flex flex-wrap items-center gap-2">
-  <p className="text-xs text-slate-400">
-    {item.model.provider}
-  </p>
+                        <div className="flex flex-wrap items-center gap-2">
+                          <p className="text-xs text-slate-400">
+                            {item.model.provider}
+                          </p>
 
-  <span className="rounded-full bg-blue-500/15 px-2 py-1 text-xs text-blue-300">
-    {item.model.tier === "mid-tier"
-      ? "Mid-tier"
-      : item.model.tier === "smallest"
-        ? "Smallest"
-        : "Flagship"}
-  </span>
-</div>
-
+                          <span className="rounded-full bg-blue-500/15 px-2 py-1 text-xs text-blue-300">
+                            {item.model.tier === "mid-tier"
+                              ? "Mid-tier"
+                              : item.model.tier === "smallest"
+                                ? "Smallest"
+                                : "Flagship"}
+                          </span>
+                        </div>
                       </div>
 
                       <p className="font-bold text-blue-400">
@@ -641,4 +711,3 @@ export default function WorkloadForm() {
     </section>
   );
 }
-
