@@ -279,10 +279,14 @@ export default function WorkloadForm() {
       if (!response.ok) {
         throw new Error(data.error || "Could not save report");
       }
+const reportUrl = `${window.location.origin}/reports/${data.reportId}`;
 
-      alert(
-        `Report saved successfully! Report ID: ${data.reportId}`
-      );
+await navigator.clipboard.writeText(reportUrl);
+
+alert(
+  `Report saved successfully!\n\nShareable link copied!\n${reportUrl}`
+);
+      
     } catch (error) {
       console.error("Report save error:", error);
 
