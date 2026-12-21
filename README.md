@@ -100,3 +100,22 @@ Live URL: https://meterlinellm.vercel.app
 - Integrate a persistent backend for lead capture.
 - Implement shareable result reports.
 - Expand automated testing and accessibility checks.
+
+## Latest Implementation Updates
+
+### Public Cost Reports
+- Implemented report saving using the Neon PostgreSQL database.
+- Added an API endpoint to retrieve saved reports using a unique report ID.
+- Implemented shareable public report URLs.
+- Added a formatted public report page displaying cost summaries, recommended model information, and workload details.
+- Added loading and error states for public report retrieval.
+- Public report API removes selected personal fields before returning report data.
+
+### Deployment
+- Application deployed using Vercel.
+- Database connected using the `DATABASE_URL` environment variable.
+- Latest public report page improvements deployed to production.
+
+### Live Links
+- **Live Application:** https://meterlinellm.vercel.app
+- **GitHub Repository:** https://github.com/sarvin1410-code/Meterline

@@ -49,4 +49,17 @@ The deployed website was opened successfully in a browser.
 
 ## 6. Testing Limitations
 
-The scenarios listed above describe manual checks performed during development. Automated test coverage and Lighthouse scores have not yet been established.
+The scenarios listed above describe manual checks performed during development. Automated test coverage and Lighthouse scores have not yet been established.## Latest Verification — December 21, 2026
+
+### Verified Successfully
+- [x] Application runs locally.
+- [x] TypeScript check completed successfully.
+- [x] Report saving tested locally.
+- [x] Report saving tested on the live Vercel application.
+- [x] Public report retrieval tested using a shareable report URL.
+- [x] Formatted public report page tested locally.
+- [x] Formatted public report page verified on the live deployment.
+
+### Notes
+- Public reports display cost summary cards, recommended model information, and workload details.
+- Database connection uses the Neon PostgreSQL service.

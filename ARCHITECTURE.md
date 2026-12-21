@@ -93,3 +93,24 @@ To support 10,000 reports per day, future improvements could include:
 - Caching for frequently used model pricing data.
 - Rate limiting and abuse protection.
 - Monitoring and performance optimization.
+## Public Report Architecture
+
+### Report Saving Flow
+1. The user submits a workload report from the frontend.
+2. The frontend sends report data to the `/api/reports` endpoint.
+3. The API stores the report in the Neon PostgreSQL database.
+4. The API returns a unique report ID.
+5. The frontend creates a shareable report URL.
+
+### Public Report Retrieval Flow
+1. The user opens `/reports/[id]`.
+2. The public report page requests `/api/reports/[id]`.
+3. The API retrieves the report from Neon using its report ID.
+4. Selected personal fields are removed from the public response.
+5. The frontend displays the report in a formatted layout.
+
+### Main Components
+- Frontend: Next.js and React
+- Backend: Next.js API routes
+- Database: Neon PostgreSQL
+- Deployment: Vercel
